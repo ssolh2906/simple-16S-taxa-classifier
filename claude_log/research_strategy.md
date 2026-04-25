@@ -1,8 +1,41 @@
 # Research Strategy: Hierarchy-Aware 16S Taxonomy Classifier
 
 작성일: 2026-04-25
+최종수정: 2026-04-25
 작성자: Solhee Tucker (advisor session 정리본)
 프로젝트: simple-16S-taxa-classifier
+
+---
+
+## 🚀 Pilot Plan — 2026년 5월 목표
+
+### Scope (제한 사항)
+
+| 항목 | Pilot (5월) | Full study (6월~) |
+|---|---|---|
+| 분류군 | **Bacteria only** | Bacteria + Archaea |
+| 목표 Phase | **Phase 1 → Phase 4** | Phase 5, 6 추가 |
+| 보고서 | 구현 완료 후 Preliminary 보고서 작성 | Manuscript |
+
+### 5월 구현 목표 (Phase 1–4)
+
+1. **Phase 1** — SILVA 138.1에서 Bacteria만 필터링, cluster-based train/val/test split 완료
+2. **Phase 2** — 8-mer feature matrix 생성 (sparse `.npz`)
+3. **Phase 3** — Flat NB baseline 학습 및 평가 (ablation reference)
+4. **Phase 4** — Hierarchical NB (Stage 1 family → Stage 2 genus, OOF soft label) 학습 및 ablation 비교
+
+### Preliminary 보고서 계획 (구현 완료 후 작성)
+
+보고서에 포함될 내용:
+
+- **Methods**: Data filtering, cluster split, k-mer feature, Flat NB, Hierarchical NB (cascade 구조, OOF 처리) 요약
+- **Results (정량)**: Family accuracy, genus accuracy, macro-F1, top-5 accuracy — Flat NB vs Hierarchical NB 비교 table
+- **Results (정성)**: Per-family error analysis — hierarchy가 특히 도움 된/안 된 family 케이스
+- **Confidence calibration**: predict_proba calibration curve 비교
+- **Discussion**: Soft label의 효과 (hard vs soft ablation), Bacteria-only 결과가 full scope 확장으로 이어지는 근거
+- **Limitations & next steps**: External baseline (RDP, IDTAXA) 비교는 6월 이후 / Archaea 추가 / Zymo mock community test
+
+> **Note**: External baseline (Phase 5) 및 realistic test (Phase 6)는 6월 이후로 미룸. Preliminary 보고서는 Pilot (Phases 1–4) 결과만으로 작성.
 
 ---
 
