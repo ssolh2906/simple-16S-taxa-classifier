@@ -60,6 +60,58 @@ Saved to `data/processed/pilot_bacteria.pkl`.
 
 ---
 
+## Cluster-based Train/Val/Test Split
+
+To prevent data leakage from sequence similarity, the train/val/test split is performed at the **cluster** level (95% sequence identity), not at the individual sequence level. SILVA NR99 only de-replicates at 99% identity, so near-duplicate sequences (95–99% identity) can otherwise leak across splits and inflate accuracy.
+
+Clustering uses **VSEARCH** (`--cluster_fast --id 0.95 --strand plus`), then sequences are assigned to splits at the cluster level (70/15/15) with stratification on the dominant genus of each cluster. See `notes/05_cluster_split.ipynb`.
+
+### Installing VSEARCH on Windows
+
+`notes/05_cluster_split.ipynb` is **Windows-specific** — it expects the VSEARCH Windows binary at a project-local path and invokes it via `subprocess`. On macOS / Linux you must install VSEARCH separately (e.g., `conda install -c bioconda vsearch`) and update the `VSEARCH` path in Step 0 of the notebook.
+
+Run the following in PowerShell from the project root to install v2.30.6 locally under `tools/`:
+
+```powershell
+$ver   = "2.30.6"
+$tools = Join-Path (Get-Location) "tools"
+New-Item -ItemType Directory -Force -Path $tools | Out-Null
+
+$zip = Join-Path $tools "vsearch-$ver-win-x86_64.zip"
+$url = "https://github.com/torognes/vsearch/releases/download/v$ver/vsearch-$ver-win-x86_64.zip"
+Invoke-WebRequest -Uri $url -OutFile $zip
+Expand-Archive -Path $zip -DestinationPath $tools -Force
+Remove-Item $zip
+
+# Verify
+$exe = Get-ChildItem -Path $tools -Recurse -Filter "vsearch.exe" | Select-Object -First 1 -ExpandProperty FullName
+& $exe --version
+```
+
+Resulting layout:
+
+```
+tools/
+  vsearch-2.30.6-win-x86_64/
+    bin/
+      vsearch.exe
+    ...
+```
+
+The `tools/` directory should be added to `.gitignore` — binaries are not committed.
+
+### Citing VSEARCH
+
+If you use this pipeline, please also cite VSEARCH:
+
+> Rognes T, Flouri T, Nichols B, Quince C, Mahé F. (2016)  
+> **VSEARCH: a versatile open source tool for metagenomics.**  
+> *PeerJ* 4:e2584. [doi:10.7717/peerj.2584](https://doi.org/10.7717/peerj.2584)
+
+VSEARCH source: [github.com/torognes/vsearch](https://github.com/torognes/vsearch) (BSD-2-Clause / GPL-3.0).
+
+---
+
 ## Repository Structure
 
 ```
@@ -70,7 +122,10 @@ data/
   processed/
     merged_df.pkl          # All 510,508 sequences merged with taxonomy tree
     pilot_bacteria.pkl     # Filtered Bacteria-only dataset (301,793 seq)
+    splits.parquet         # Cluster-based train/val/test assignment (after 05)
+    split_metadata.json    # Reproducibility metadata for the split
 
+tools/                     # Local third-party binaries (gitignored). Holds VSEARCH on Windows.
 notes/                     # Analysis and pipeline notebooks (run in order)
 literatures/               # Reference PDFs and project foundation document
 claude_log/                # Research strategy and data analysis notes
@@ -84,6 +139,7 @@ claude_log/                # Research strategy and data analysis notes
 | `02_taxatxt_analysis.ipynb` | Exploratory analysis of the SILVA taxonomy tree: rank distribution, depth distribution, domain-level nodes |
 | `03_merge_data.ipynb` | Parses the FASTA file, joins it with the taxonomy tree on `taxonomy_path`, validates 100% match rate, saves `merged_df.pkl` |
 | `04_data_prep.ipynb` | Filters to Bacteria genus-rank sequences, extracts genus/family labels, removes unknown labels, applies minimum class-size filter, saves `pilot_bacteria.pkl` |
+| `05_cluster_split.ipynb` | **Windows-specific.** Runs VSEARCH (95% identity) for cluster-based train/val/test split (70/15/15) stratified by dominant genus, saves `splits.parquet` and `split_metadata.json`. Requires VSEARCH installed under `tools/` (see "Installing VSEARCH on Windows" above). |
 
 ---
 
