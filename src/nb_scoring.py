@@ -96,3 +96,17 @@ def compute_log_p_genus_given_family(y_genus: np.ndarray, y_family: np.ndarray,
 
     log_p_genus_given_family = log_p_matrix[genus_to_family, np.arange(n_genus)]
     return log_p_genus_given_family
+
+
+def predict(scores: np.ndarray) -> np.ndarray:
+    """Return class index with highest score for each sample.
+
+    Parameters
+    ----------
+    scores : (n_samples, n_classes) float array
+
+    Returns
+    -------
+    predictions : (n_samples,) int array
+    """
+    return np.argmax(scores, axis=1)
