@@ -2,6 +2,8 @@
 Building blocks for nb_stages > pipelines
 Some functions are cross-rank. classes can be genus or family, features can be k-mer or augmented features.
 """
+import numpy as np
+from scipy.sparse import hstack, csr_matrix
 
 
 def score_NB(X, nb):
@@ -18,11 +20,14 @@ def score_NB(X, nb):
 
 def concat_kmer_with_family(X_kmer, P_family):
     """
-    :param X_kmer: k-mer count matrix (n_samples, n_features)
-    :param P_family: family-level features (n_samples, n_family)
+    Concat box in the flowchart
+    [kmer counts] + [Probs of family membership]
+    e.g. row_n : [0,1,1, ... ] + [0.01, 0.8, 0.03... ]
+    :param X_kmer: k-mer count matrix (n_samples, n_features), sparse
+    :param P_family: family probability matrix (n_samples, n_family), dense
     :return: X_aug: augmented feature matrix (n_samples, n_features + n_family)
     """
-    pass
+    return hstack([X_kmer, csr_matrix(P_family)], format='csr')
 
 
 def argmax_predict(scores):
