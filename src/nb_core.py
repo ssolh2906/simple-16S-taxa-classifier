@@ -32,7 +32,9 @@ def concat_kmer_with_family(X_kmer, P_family):
 
 def argmax_predict(scores):
     """
+    Pick class index with the highest log score per sample
+    Get labels by nb.classes_[index] if needed
     :param scores: log score matrix (n_samples, n_classes)
-    :return: predicted labels (n_samples,)
+    :return: predicted class indices (n_samples,), int array
     """
-    pass
+    return np.argmax(scores, axis=1)
