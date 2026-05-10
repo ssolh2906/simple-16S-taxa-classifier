@@ -14,6 +14,8 @@ def fit_hierarchical_nb(X_train, y_family, y_genus, K=5):
     :param y_genus: genus labels (n_samples,)
     :param K: fold for cross-validation
     :return: nb_family_full, nb_genus
+
+    Note: Column order of P_family follows the order of classes in nb_family_full.classes_
     """
     pass
 
@@ -23,7 +25,7 @@ def predict_hierarchical_nb(X_test, nb_family_full, nb_genus):
     :param X_test: k-mer count matrix (n_samples, n_features)
     :param nb_family_full: fitted MultinomialNB on family labels
     :param nb_genus: fitted MultinomialNB on genus labels
-    :return: y_genus_pred: predicted genus labels (n_samples,)
+    :return: y_genus_pred, p_family : predicted genus labels (n_samples,), predicted family probabilities (n_samples, n_family)
     """
     pass
 

@@ -21,6 +21,7 @@ def train_genus(X_aug, y_genus, alpha=1.0):
     :param alpha:
     :return: nb_genus
     """
+    pass
 
 
 ## Inference
@@ -34,11 +35,12 @@ def predict_family_proba(X, nb_family):
     pass
 
 
-def compute_oof_family_proba(X_train, y_family, K=5):
+def compute_oof_family_proba(X_train, y_family, K=5, alpha=1.0):
     """
     :param X:
     :param y_family:
     :param K: fold for cross-validation
+    :param alpha: Laplace smoothing parameter, 1- Strong regularization, 0.5 - RDP, 0 - No smoothing (potentially overfitting)
     :return: oof_family_proba: (n_samples, n_family)
     """
     pass
