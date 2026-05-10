@@ -3,6 +3,9 @@ Building blocks for nb_stages > pipelines
 Some functions are cross-rank. classes can be genus or family, features can be k-mer or augmented features.
 """
 import numpy as np
+# hstack: column-wise concatenation of sparse matrices (n_samples preserved).
+# csr_matrix: Compressed Sparse Row — efficient for row access and matmul.
+# CAUTION: csr is read-optimized; do not modify entries in-place — rebuild instead.
 from scipy.sparse import hstack, csr_matrix
 
 
