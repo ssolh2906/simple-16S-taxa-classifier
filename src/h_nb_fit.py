@@ -6,7 +6,6 @@ Stage 2: Genus Classification, use k-mer + family-level features(from Stage 1)
 n_features: number of k-mers
 """
 from src import nb_stages, nb_core
-from src.sanity_cehck import P_family
 
 
 # Top level functions
