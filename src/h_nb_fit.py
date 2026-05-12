@@ -40,7 +40,7 @@ def predict_hierarchical_nb(X_test, nb_family_full, nb_genus):
     :param X_test: k-mer count matrix (n_samples, n_features)
     :param nb_family_full: fitted MultinomialNB on family labels
     :param nb_genus: fitted MultinomialNB on genus labels
-    :return: y_genus_pred, p_family : predicted genus labels (n_samples,), predicted family probabilities (n_samples, n_family)
+    :return: y_genus_pred, p_family : predicted genus labels (n_samples,), genus log scores (n_samples, n_genus), predicted family probabilities (n_samples, n_family)
     """
     P_family = nb_stages.predict_family_proba(X_test, nb_family_full)
     X_aug_test = nb_core.concat_kmer_with_family(X_test, P_family)

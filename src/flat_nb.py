@@ -22,7 +22,7 @@ def predict_flat_nb(X_test, nb_genus):
     Predict genus labels for X_test using flat NB, MultinomialNB model.
     :param X_test: k-mer count matrix (n_samples, n_features)
     :param nb_genus: fitted MultinomialNB model on genus labels
-    :return: predicted genus labels (n_samples,)
+    :return: predicted genus labels (n_samples,), genus log scores (n_samples, n_genus)
     """
     scores = nb_core.score_NB(X_test, nb_genus)
     y_genus_pred = nb_core.argmax_predict(scores)
