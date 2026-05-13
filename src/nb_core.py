@@ -21,7 +21,7 @@ def score_NB(X, nb):
     return log_likelihood + log_prior  # (n_samples, n_classes), Broadcast over samples
 
 
-def concat_kmer_with_family(X_kmer, P_family):
+def concat_kmer_with_family(X_kmer, P_family, scale = None):
     """
     Concat box in the flowchart
     [kmer counts] + [Probs of family membership]
@@ -30,7 +30,15 @@ def concat_kmer_with_family(X_kmer, P_family):
     :param P_family: family probability matrix (n_samples, n_family), dense
     :return: X_aug: augmented feature matrix (n_samples, n_features + n_family)
     """
-    return hstack([X_kmer, csr_matrix(P_family)], format='csr')
+    if scale is None:
+        P_scaled = P_family
+    elif scale == "kmer_sum":
+        kmer_sum = np.asarray(X_kmer.sum(axis=1)).flatten()
+        P_scaled = P_family * kmer_sum[:,None]
+    else:
+        P_scaled = P_family * float(scale)
+
+    return hstack([X_kmer, csr_matrix(P_scaled)], format='csr')
 
 
 def argmax_predict(scores):

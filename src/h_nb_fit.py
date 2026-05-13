@@ -9,7 +9,7 @@ from src import nb_stages, nb_core
 
 
 # Top level functions
-def fit_hierarchical_nb(X_train, y_family, y_genus, K=5, random_state=42):
+def fit_hierarchical_nb(X_train, y_family, y_genus, K=5, random_state=42, scale=None):
     """
     :param X_train: k-mer count matrix (n_samples, n_features)
     :param y_family: family labels (n_samples,)
@@ -24,7 +24,7 @@ def fit_hierarchical_nb(X_train, y_family, y_genus, K=5, random_state=42):
     oof_family_proba = nb_stages.compute_oof_family_proba(X_train, y_family, K=K, alpha=1.0, random_state=random_state)
 
     # Build stage 2 input
-    X_aug_train = nb_core.concat_kmer_with_family(X_train, oof_family_proba)
+    X_aug_train = nb_core.concat_kmer_with_family(X_train, oof_family_proba, scale=scale)
 
     # Train Stage 2
     nb_genus = nb_stages.train_genus(X_aug_train, y_genus, alpha=1.0)
@@ -35,7 +35,7 @@ def fit_hierarchical_nb(X_train, y_family, y_genus, K=5, random_state=42):
     return nb_family_full, nb_genus
 
 
-def predict_hierarchical_nb(X_test, nb_family_full, nb_genus):
+def predict_hierarchical_nb(X_test, nb_family_full, nb_genus, scale=None):
     """
     Predict genus for X_test using hierarchical NB.
     :param X_test: k-mer count matrix (n_samples, n_features)
@@ -44,7 +44,7 @@ def predict_hierarchical_nb(X_test, nb_family_full, nb_genus):
     :return: y_genus_pred, p_family : predicted genus labels (n_samples,), genus log scores (n_samples, n_genus), predicted family probabilities (n_samples, n_family)
     """
     P_family = nb_stages.predict_family_proba(X_test, nb_family_full)
-    X_aug_test = nb_core.concat_kmer_with_family(X_test, P_family)
+    X_aug_test = nb_core.concat_kmer_with_family(X_test, P_family, scale=scale)
     scores = nb_stages.score_genus(X_aug_test, nb_genus)
     y_genus_pred = nb_core.argmax_predict(scores)
     return y_genus_pred, scores, P_family
