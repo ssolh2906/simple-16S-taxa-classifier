@@ -15,6 +15,7 @@ def fit_hierarchical_nb(X_train, y_family, y_genus, K=5, random_state=42):
     :param y_family: family labels (n_samples,)
     :param y_genus: genus labels (n_samples,)
     :param K: fold for cross-validation
+    :param random_state:
     :return: nb_family_full, nb_genus
 
     Note: Column order of P_family follows the order of classes in nb_family_full.classes_
