@@ -1,0 +1,26 @@
+{
+  "n_test": 43128,
+  "note": "second spend of the v0 test split; configs fixed on validation",
+  "flat": {
+    "alpha": 0.01,
+    "genus_acc": 0.9551103691337414,
+    "family_acc": 0.9928816546095344
+  },
+  "hier": {
+    "alpha": 0.003,
+    "scale": "none",
+    "genus_acc": 0.9529076238174735,
+    "family_acc": 0.9929744017807457,
+    "stage1_family_acc": 0.990632535707661
+  },
+  "genus_delta": -0.002202745316267854,
+  "genus_delta_ci95": [
+    -0.0031765906139862733,
+    -0.0012520868113522537
+  ],
+  "mcnemar": {
+    "hier_only_correct": 189,
+    "flat_only_correct": 284,
+    "p_value": 1.4524151675355513e-05
+  }
+}
