@@ -1,0 +1,8 @@
+C:\Users\10120\AppData\Roaming\Python\Python314\site-packages\sklearn\base.py:525: InconsistentVersionWarning: Trying to unpickle estimator LabelEncoder from version 1.8.0 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+[19:47:50] train (205098, 65536), val (53522, 65536)
+[19:54:52] FLAT alpha=1.0    genus=0.7616 family=0.9706 (421s)
+[20:01:54] FLAT alpha=0.3    genus=0.9120 family=0.9833 (422s)
+[20:08:56] FLAT alpha=0.1    genus=0.9387 family=0.9885 (422s)
+[20:15:59] FLAT alpha=0.03   genus=0.9519 family=0.9922 (423s)
